@@ -37,13 +37,26 @@ class Employee:
             raise TypeError("'level' must be a string.")
         if new_level not in Employee._base_salaries:
             raise ValueError(f"Invalid value '{new_level}' for 'level' attribute.")
-        
+        if hasattr(self, '_level'):
+            if new_level == self.level:
+                raise ValueError(f"'{self.level}' is already the selected level.")
+            if Employee._base_salaries[new_level] < Employee._base_salaries[self.level]:
+                raise ValueError("Cannot change to lower level.")
         self._level = new_level
-    
+        self._salary = Employee._base_salaries[new_level]
+
     @property
     def salary(self):
         return self._salary
 
+    @salary.setter
+    def salary(self, new_salary):
+        self._salary = new_salary
+
 charlie_brown = Employee('Charlie Brown', 'trainee')
+print(charlie_brown)
+print(f'Base salary: ${charlie_brown.salary:.2f}')
+
+charlie_brown.level = 'junior'
 print(charlie_brown)
 print(f'Base salary: ${charlie_brown.salary:.2f}')
