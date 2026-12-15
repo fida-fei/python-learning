@@ -9,8 +9,7 @@ class Employee:
     def __init__(self, name, level):
         self.name = name
         self.level = level
-        self._salary = Employee._base_salaries[level]
-
+        
     def __str__(self):
         return f'{self.name}: {self.level}'
 
@@ -43,7 +42,7 @@ class Employee:
             if Employee._base_salaries[new_level] < Employee._base_salaries[self.level]:
                 raise ValueError("Cannot change to lower level.")
         self._level = new_level
-        self._salary = Employee._base_salaries[new_level]
+        self.salary = Employee._base_salaries[new_level]
 
     @property
     def salary(self):
@@ -51,6 +50,10 @@ class Employee:
 
     @salary.setter
     def salary(self, new_salary):
+        if not isinstance(new_salary, (int, float)):
+            raise TypeError("'salary' must be a number.")
+        if new_salary < Employee._base_salaries[self.level]:
+            raise ValueError(f'Salary cannot be lower than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
         self._salary = new_salary
 
 charlie_brown = Employee('Charlie Brown', 'trainee')
