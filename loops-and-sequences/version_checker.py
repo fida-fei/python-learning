@@ -28,6 +28,26 @@ def check_for_update(installed, releases):
 def release_version(releases, release_type, base_version=None):
     if base_version is None:
         base_version = sorted(releases, reverse=True)[0]
+    elif base_version not in releases:
+        print(f'{base_version} is not a known release')
+        return releases
+
+    major, minor, patch = base_version
+
+    if release_type == 'major':
+        new_version = (major + 1, 0, 0)
+    elif release_type == 'minor':
+        new_version = (major, minor + 1, 0)
+    elif release_type == 'patch':
+        new_version = (major, minor, patch + 1)
+    else:
+        print(f'{release_type} is not a valid release type')
+        return releases
+
+    if new_version in releases:
+        print(f'{new_version} has already been released')
+        return releases
+    
     
 
 
