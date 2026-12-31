@@ -5,8 +5,8 @@ releases = (
 
 
 def check_for_update(installed, releases):
-    sorted_releases = sorted(releases)
-    print(sorted_releases)
+    sorted_releases = tuple(sorted(releases, reverse=True))
+    
 
 
-
+check_for_update((3, 0, 0), releases)
